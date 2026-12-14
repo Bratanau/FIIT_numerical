@@ -1,5 +1,3 @@
-"""Lab 3.2, variant 1: natural cubic spline evaluated at x*=1.5."""
-
 import sys
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -73,9 +71,8 @@ def natural_cubic_spline_value(nodes: list[float], values: list[float], x: float
     )
 
 
-def main() -> None:
+def main():
     value = natural_cubic_spline_value(NODES, VALUES, TARGET)
-    print("Лабораторная 3.2 — натуральный кубический сплайн, вариант 1")
     print(f"S({TARGET:g}) = {value:.12f}")
 
 

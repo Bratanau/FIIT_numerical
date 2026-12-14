@@ -1,5 +1,3 @@
-"""Lab 4.1, variant 1: Euler, RK4, and Adams methods for an IVP."""
-
 import sys
 from math import cos, sin
 
@@ -75,10 +73,7 @@ def exact_solution(x: float) -> float:
     return cos(x) + 11.0 * sin(x) / 8.0 - sin(3.0 * x) / 8.0
 
 
-def main() -> None:
-    print("Лабораторная 4.1 — y'' + y = sin(3x), вариант 1")
-    print("y(0)=1, y'(0)=1, x in [0,1], h=0.1")
-    print("Метод       Итераций  Ошибка Рунге-Ромберга  Макс. ошибка точного решения")
+def main():
     for method, order in (("euler", 1), ("rk4", 4), ("adams", 4)):
         coarse = solve_ivp_second_order(
             second_derivative,
@@ -107,7 +102,6 @@ def main() -> None:
             f"{method:10s} {COARSE_STEPS:8d} {max(estimates):22.3e} {exact_error:29.3e}"
         )
 
-    print("\nУзловые значения RK4 при h=0.1:")
     coarse_rk4 = solve_ivp_second_order(
         second_derivative,
         LEFT,

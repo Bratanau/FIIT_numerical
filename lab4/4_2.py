@@ -1,5 +1,3 @@
-"""Lab 4.2, variant 1: shooting and finite differences for a BVP."""
-
 import sys
 from math import exp
 
@@ -180,7 +178,7 @@ def solve_finite_difference(steps: int) -> list[tuple[float, float]]:
     )
 
 
-def main() -> None:
+def main():
     shooting_coarse = solve_shooting(COARSE_STEPS)
     shooting_fine = solve_shooting(FINE_STEPS)
     difference_coarse = solve_finite_difference(COARSE_STEPS)
@@ -205,9 +203,6 @@ def main() -> None:
         abs(y - exact_solution(x)) for x, y in difference_fine
     )
 
-    print("Лабораторная 4.2 — краевая задача, вариант 1")
-    print("x*y'' + 2*y' - x*y = 0, y'(1)=0, 1.5*y(2)+y'(2)=e^2")
-    print("Точное решение: y=e^x/x")
     print(f"Шаги: h1={1 / COARSE_STEPS:g}, h2={1 / FINE_STEPS:g}")
     print(
         f"Стрельба: max-оценка Рунге–Ромберга (p=4) = {max(shooting_rr):.3e}; "

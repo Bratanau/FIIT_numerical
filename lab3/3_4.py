@@ -1,5 +1,3 @@
-"""Lab 3.4, variant 1: derivatives from all tabulated data."""
-
 import sys
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -48,9 +46,8 @@ def tabulated_derivatives(
     return first, second
 
 
-def main() -> None:
+def main():
     first, second = tabulated_derivatives(NODES, VALUES, TARGET)
-    print("Лабораторная 3.4 — производные табличной функции, вариант 1")
     print(f"В точке x = {TARGET:g}:")
     print(f"f'(x)  = {first:.12f}")
     print(f"f''(x) = {second:.12f}")

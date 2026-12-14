@@ -1,5 +1,3 @@
-"""Lab 3.5, variant 1: quadrature and Runge-Romberg error estimates."""
-
 import sys
 from math import log
 
@@ -60,7 +58,7 @@ def exact_integral() -> float:
     return primitive(RIGHT) - primitive(LEFT)
 
 
-def main() -> None:
+def main():
     coarse_steps = round((RIGHT - LEFT) / COARSE_STEP)
     fine_steps = round((RIGHT - LEFT) / FINE_STEP)
     methods = (

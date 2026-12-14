@@ -1,5 +1,3 @@
-"""Lab 3.1, variant 1: Lagrange and Newton interpolation of sin(x)."""
-
 import sys
 from math import pi, sin
 
@@ -41,15 +39,16 @@ def newton_interpolation(nodes: list[float], coefficients: list[float], x: float
     return result
 
 
-def main() -> None:
+def main():
     true_value = sin(TARGET)
-    print("Лабораторная 3.1 — интерполяция y = sin(x), вариант 1")
     print(f"x* = pi/4 = {TARGET:.12f}; sin(x*) = {true_value:.12f}")
+
     for label, nodes in NODE_SETS.items():
         values = [sin(node) for node in nodes]
         coefficients = newton_divided_differences(nodes, values)
         lagrange_result = lagrange_value(nodes, values, TARGET)
         newton_result = newton_interpolation(nodes, coefficients, TARGET)
+        
         print(f"\nНабор узлов {label}:")
         print("Узлы:", ", ".join(f"{node:.8f}" for node in nodes))
         print("Коэффициенты Ньютона:", ", ".join(f"{c:.10g}" for c in coefficients))

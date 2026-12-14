@@ -1,5 +1,3 @@
-"""Lab 3.3, variant 1: least-squares lines, quadratics, and ASCII plot."""
-
 import sys
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -99,8 +97,7 @@ def ascii_plot(rows: int = 17, columns: int = 65) -> str:
     return "\n".join(lines)
 
 
-def main() -> None:
-    print("Лабораторная 3.3 — МНК, вариант 1")
+def main():
     approximations = []
     for degree in (1, 2):
         coefficients, squared_error = least_squares_polynomial(NODES, VALUES, degree)
