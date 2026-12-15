@@ -1,4 +1,5 @@
 import sys
+import matplotlib.pyplot as plt
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -9,9 +10,7 @@ VALUES = [0.0, 0.5, 0.86603, 1.0, 0.86603]
 TARGET = 1.5
 
 
-def thomas_algorithm(
-    lower: list[float], diagonal: list[float], upper: list[float], rhs: list[float]
-) -> list[float]:
+def thomas_algorithm(lower: list[float], diagonal: list[float], upper: list[float], rhs: list[float]) -> list[float]:
     size = len(diagonal)
     c_prime = [0.0] * size
     d_prime = [0.0] * size
@@ -58,8 +57,7 @@ def natural_cubic_spline_value(nodes: list[float], values: list[float], x: float
         second[1:-1] = thomas_algorithm(lower, diagonal, upper, rhs)
     interval = min(
         next((i for i in range(size - 1) if nodes[i] <= x <= nodes[i + 1]), size - 2),
-        size - 2,
-    )
+        size - 2,)
     h = widths[interval]
     left_weight = (nodes[interval + 1] - x) / h
     right_weight = (x - nodes[interval]) / h
@@ -71,9 +69,32 @@ def natural_cubic_spline_value(nodes: list[float], values: list[float], x: float
     )
 
 
+def plot_spline():
+    samples = [
+        NODES[0] + (NODES[-1] - NODES[0]) * index / 300
+        for index in range(301)
+    ]
+    plt.plot(
+        samples,
+        [natural_cubic_spline_value(NODES, VALUES, x) for x in samples],
+        label="Естественный кубический сплайн",
+    )
+    plt.scatter(NODES, VALUES, color="red", zorder=3, label="Табличные точки")
+    plt.scatter([TARGET], [natural_cubic_spline_value(NODES, VALUES, TARGET)],
+                color="black", zorder=4, label=f"S({TARGET:g})")
+    plt.title("Интерполяция естественным кубическим сплайном")
+    plt.xlabel("x")
+    plt.ylabel("y")
+    plt.grid(True, alpha=0.3)
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
+
+
 def main():
     value = natural_cubic_spline_value(NODES, VALUES, TARGET)
     print(f"S({TARGET:g}) = {value:.12f}")
+    plot_spline()
 
 
 if __name__ == "__main__":

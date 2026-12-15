@@ -9,15 +9,14 @@ VALUES = [-0.5, 0.0, 0.5, 0.86603, 1.0]
 TARGET = 1.0
 
 
-def tabulated_derivatives(
-    nodes: list[float], values: list[float], x: float
-) -> tuple[float, float]:
+def tabulated_derivatives(nodes: list[float], values: list[float], x: float) -> tuple[float, float]:
     if len(nodes) != len(values) or len(nodes) < 3:
         raise ValueError("Нужно не менее трех табличных точек")
     if any(nodes[i + 1] <= nodes[i] for i in range(len(nodes) - 1)):
         raise ValueError("Узлы должны строго возрастать")
     if not nodes[0] <= x <= nodes[-1]:
         raise ValueError("Точка дифференцирования вне таблицы")
+    
     first = second = 0.0
     for i, node in enumerate(nodes):
         factors = [nodes[j] for j in range(len(nodes)) if j != i]
@@ -32,6 +31,7 @@ def tabulated_derivatives(
                     product *= x - factor
             first_basis += product
         second_basis = 0.0
+
         for first_omitted in range(len(factors)):
             for second_omitted in range(len(factors)):
                 if first_omitted == second_omitted:
@@ -41,6 +41,7 @@ def tabulated_derivatives(
                     if j not in (first_omitted, second_omitted):
                         product *= x - factor
                 second_basis += product
+                
         first += values[i] * first_basis / denominator
         second += values[i] * second_basis / denominator
     return first, second

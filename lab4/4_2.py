@@ -95,6 +95,7 @@ def shooting_method(function, left, right, left_boundary, right_boundary, initia
     second_parameter = first_parameter + (1e-3 if first_parameter == 0 else abs(first_parameter) * 1e-3)
     second_points = solve(second_parameter)
     second_residual = boundary_residual(second_points)
+
     for _ in range(100):
         denominator = second_residual - first_residual
         if abs(denominator) <= 1e-15:
@@ -111,12 +112,10 @@ def shooting_method(function, left, right, left_boundary, right_boundary, initia
     raise RuntimeError("Метод стрельбы не сошелся")
 
 
-def finite_difference_bvp(
-    coefficient_y2, coefficient_y1, coefficient_y, right_hand_side,
-    left, right, left_boundary, right_boundary, steps
-):
+def finite_difference_bvp(coefficient_y2, coefficient_y1, coefficient_y, right_hand_side, left, right, left_boundary, right_boundary, steps):
     if steps < 2:
         raise ValueError("Для разностной схемы нужно не менее двух шагов")
+    
     step = (right - left) / steps
     size = steps + 1
     matrix = [[0.0] * size for _ in range(size)]
@@ -126,6 +125,7 @@ def finite_difference_bvp(
     matrix[0][1] = 2 * beta / step
     matrix[0][2] = -beta / (2 * step)
     rhs[0] = boundary_value
+
     for i in range(1, steps):
         x = left + i * step
         a = coefficient_y2(x)
@@ -135,6 +135,7 @@ def finite_difference_bvp(
         matrix[i][i] = -2 * a / step**2 + c
         matrix[i][i + 1] = a / step**2 + b / (2 * step)
         rhs[i] = right_hand_side(x)
+
     alpha, beta, boundary_value = right_boundary
     matrix[steps][steps - 2] = beta / (2 * step)
     matrix[steps][steps - 1] = -2 * beta / step
@@ -212,7 +213,7 @@ def main():
         f"Конечные разности: max-оценка Рунге–Ромберга (p=2) = "
         f"{max(difference_rr):.3e}; макс. ошибка = {difference_exact_error:.3e}"
     )
-    print("\n x       Стрельба       Конечные разности       Точное решение")
+
     for index in (0, FINE_STEPS // 2, FINE_STEPS):
         x, shooting_y, _ = shooting_fine[index]
         _, difference_y = difference_fine[index]

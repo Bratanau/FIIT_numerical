@@ -22,13 +22,10 @@ def rk4_step(function, x: float, y: float, velocity: float, step: float):
         return state_v, function(state_x, state_y, state_v)
 
     k1y, k1v = derivative(x, y, velocity)
-    k2y, k2v = derivative(
-        x + step / 2.0, y + step * k1y / 2.0, velocity + step * k1v / 2.0
-    )
-    k3y, k3v = derivative(
-        x + step / 2.0, y + step * k2y / 2.0, velocity + step * k2v / 2.0
-    )
+    k2y, k2v = derivative(x + step / 2.0, y + step * k1y / 2.0, velocity + step * k1v / 2.0)
+    k3y, k3v = derivative(x + step / 2.0, y + step * k2y / 2.0, velocity + step * k2v / 2.0)
     k4y, k4v = derivative(x + step, y + step * k3y, velocity + step * k3v)
+
     next_y = y + step * (k1y + 2 * k2y + 2 * k3y + k4y) / 6.0
     next_velocity = velocity + step * (k1v + 2 * k2v + 2 * k3v + k4v) / 6.0
     return next_y, next_velocity
@@ -39,8 +36,10 @@ def solve_ivp_second_order(function, left, right, initial_y, initial_derivative,
         raise ValueError("Число шагов должно быть положительным")
     if method not in {"euler", "rk4", "adams"}:
         raise ValueError("Неизвестный метод интегрирования")
+    
     step = (right - left) / steps
     points = [(left, initial_y, initial_derivative)]
+
     for i in range(steps):
         x, y, velocity = points[-1]
         if method == "euler":
@@ -48,6 +47,7 @@ def solve_ivp_second_order(function, left, right, initial_y, initial_derivative,
             next_velocity = velocity + step * function(x, y, velocity)
         elif method == "rk4" or i < 3:
             next_y, next_velocity = rk4_step(function, x, y, velocity, step)
+
         else:
             previous = []
             for offset in range(1, 5):
@@ -98,9 +98,7 @@ def main():
             for i in range(COARSE_STEPS + 1)
         ]
         exact_error = max(abs(point[1] - exact_solution(point[0])) for point in fine)
-        print(
-            f"{method:10s} {COARSE_STEPS:8d} {max(estimates):22.3e} {exact_error:29.3e}"
-        )
+        print(f"{method:10s} {COARSE_STEPS:8d} {max(estimates):22.3e} {exact_error:29.3e}")
 
     coarse_rk4 = solve_ivp_second_order(
         second_derivative,

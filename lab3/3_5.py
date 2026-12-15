@@ -69,13 +69,15 @@ def main():
         ("Симпсон", simpson_integral, 4),
     )
     exact = exact_integral()
-    print("Лабораторная 3.5 — интегрирование y=x/(2x+5), вариант 1")
+
     print(f"Интервал [{LEFT:g}, {RIGHT:g}], h1={COARSE_STEP:g}, h2={FINE_STEP:g}")
     print(f"Точное значение интеграла: {exact:.12f}")
+
     for name, method, order in methods:
         coarse = method(integrand, LEFT, RIGHT, coarse_steps)
         fine = method(integrand, LEFT, RIGHT, fine_steps)
         corrected, estimate = runge_romberg(coarse, fine, 2.0, order)
+        
         print(f"\n{name} (порядок {order})")
         print(f"I(h1) = {coarse:.12f}; I(h2) = {fine:.12f}")
         print(f"Оценка Рунге–Ромберга: {estimate:.3e}")
